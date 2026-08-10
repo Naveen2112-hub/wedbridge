@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { Brain, ArrowRight } from "lucide-react";
+import { Brain } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
@@ -22,13 +21,6 @@ export function AISection() {
             </h2>
             <p className="mt-3 text-lg text-violet-700">{t("home.ai.subtitle")}</p>
             <p className="mt-4 text-neutral-600">{t("home.ai.desc")}</p>
-            <Link
-              href="/matches"
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-violet-500"
-            >
-              {t("home.ai.cta")}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
           </div>
         </Reveal>
         <Reveal delay={200}>

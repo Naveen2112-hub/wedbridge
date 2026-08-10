@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { BadgeCheck } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { Section } from "@/components/ui/Section";
@@ -40,19 +39,11 @@ export function FeaturedProfilesSection() {
   return (
     <Section className="bg-white">
       <Reveal>
-        <div className="flex items-end justify-between">
-          <div>
-            <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
-              {t("home.featured.title")}
-            </h2>
-            <p className="mt-3 text-neutral-600">{t("home.featured.subtitle")}</p>
-          </div>
-          <Link
-            href="/search"
-            className="hidden shrink-0 text-sm font-semibold text-rose-600 hover:underline sm:inline"
-          >
-            {t("home.featured.viewAll")}
-          </Link>
+        <div>
+          <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+            {t("home.featured.title")}
+          </h2>
+          <p className="mt-3 text-neutral-600">{t("home.featured.subtitle")}</p>
         </div>
       </Reveal>
       <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
@@ -81,14 +72,6 @@ export function FeaturedProfilesSection() {
             </div>
           </Reveal>
         ))}
-      </div>
-      <div className="mt-6 text-center sm:hidden">
-        <Link
-          href="/search"
-          className="text-sm font-semibold text-rose-600 hover:underline"
-        >
-          {t("home.featured.viewAll")}
-        </Link>
       </div>
     </Section>
   );
