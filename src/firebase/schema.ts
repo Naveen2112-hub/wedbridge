@@ -469,6 +469,8 @@ export interface PlanInfo {
   id: MembershipTier;
   name: string;
   price: number;
+  biodataLimit: number;
+  validityDays: number;
   features: string[];
   highlighted?: boolean;
 }
@@ -491,9 +493,9 @@ export const PLAN_LIMITS: Record<MembershipTier, PlanLimits> = {
 };
 
 export const MEMBERSHIP_PLANS: PlanInfo[] = [
-  { id: "free", name: "Free", price: 0, features: ["Browse profiles", "Send 20 interests/day", "Basic search"] },
-  { id: "premium", name: "Premium", price: 999, features: ["View contact details", "Send unlimited interests", "AI matching", "Priority support", "Advanced filters"] },
-  { id: "gold", name: "Gold", price: 1999, features: ["All Premium features", "Profile highlighting", "Featured placement", "Dedicated relationship manager", "Background verification", "Exclusive matches"] },
+  { id: "basic", name: "Basic", price: 1999, biodataLimit: 12, validityDays: 3, features: ["View up to 12 matching biodata", "Download up to 12 matching biodata", "Biodata selected based on your partner preferences", "Access expires after 3 days"] },
+  { id: "premium", name: "Premium", price: 3999, biodataLimit: 26, validityDays: 3, highlighted: true, features: ["View up to 26 matching biodata", "Download up to 26 matching biodata", "Biodata selected based on your partner preferences", "Access expires after 3 days"] },
+  { id: "elite", name: "Elite", price: 7999, biodataLimit: 56, validityDays: 3, features: ["View up to 56 matching biodata", "Download up to 56 matching biodata", "Biodata selected based on your partner preferences", "Access expires after 3 days"] },
 ];
 
 export function planRank(tier: MembershipTier): number {

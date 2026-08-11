@@ -41,7 +41,7 @@ export function getPlan(tier: MembershipTier): PlanInfo | undefined {
 
 export async function activateSubscription(uid: string, plan: MembershipTier, paymentId: string, _amount?: number, _mode?: string, durationDays?: number): Promise<SubscriptionDocument | null> {
   try {
-    const days = durationDays ?? 365;
+    const days = durationDays ?? 3;
     const startDate = new Date();
     const expiryDate = new Date(startDate.getTime() + days * 24 * 60 * 60 * 1000);
     const ref = await addDoc(collection(db, collections.subscriptions), {

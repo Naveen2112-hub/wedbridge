@@ -1,4 +1,4 @@
-export type PlanId = "premium" | "gold";
+export type PlanId = "basic" | "premium" | "elite";
 
 export interface Plan {
   id: PlanId;
@@ -6,38 +6,58 @@ export interface Plan {
   amount: number;
   priceLabel: string;
   description: string;
+  biodataLimit: number;
+  validityDays: number;
   features: string[];
   highlight?: boolean;
 }
 
 export const PLANS: Record<PlanId, Plan> = {
+  basic: {
+    id: "basic",
+    name: "Basic",
+    amount: 199900,
+    priceLabel: "₹1,999",
+    description: "View and download up to 12 matching biodata.",
+    biodataLimit: 12,
+    validityDays: 3,
+    features: [
+      "View up to 12 matching biodata",
+      "Download up to 12 matching biodata",
+      "Biodata selected based on your partner preferences",
+      "Access expires after 3 days",
+    ],
+  },
   premium: {
     id: "premium",
     name: "Premium",
-    amount: 99900,
-    priceLabel: "₹999",
-    description: "Everything you need to plan your wedding with confidence.",
+    amount: 399900,
+    priceLabel: "₹3,999",
+    description: "View and download up to 26 matching biodata.",
+    biodataLimit: 26,
+    validityDays: 3,
     features: [
-      "Unlimited vendor enquiries",
-      "Priority customer support",
-      "Save up to 50 vendors",
-      "Checklist & budget planner",
-    ],
-  },
-  gold: {
-    id: "gold",
-    name: "Gold",
-    amount: 199900,
-    priceLabel: "₹1,999",
-    description: "Our complete toolkit for couples who want it all.",
-    features: [
-      "Everything in Premium",
-      "Dedicated wedding concierge",
-      "Unlimited saved vendors",
-      "Custom wedding website",
-      "Exclusive partner discounts",
+      "View up to 26 matching biodata",
+      "Download up to 26 matching biodata",
+      "Biodata selected based on your partner preferences",
+      "Access expires after 3 days",
     ],
     highlight: true,
+  },
+  elite: {
+    id: "elite",
+    name: "Elite",
+    amount: 799900,
+    priceLabel: "₹7,999",
+    description: "View and download up to 56 matching biodata.",
+    biodataLimit: 56,
+    validityDays: 3,
+    features: [
+      "View up to 56 matching biodata",
+      "Download up to 56 matching biodata",
+      "Biodata selected based on your partner preferences",
+      "Access expires after 3 days",
+    ],
   },
 };
 

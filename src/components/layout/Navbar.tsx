@@ -6,8 +6,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import {
   Heart, Menu, X, Bell, Sun, Moon, Globe, ChevronDown,
-  LayoutDashboard, LogOut, User, Search, Sparkles, Store,
-  Crown, Info, Mail,
+  LayoutDashboard, LogOut, User, Store,
+  Crown,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/auth/AuthProvider";
@@ -18,11 +18,8 @@ import type { NotificationDocument } from "@/firebase/schema";
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/search", label: "Search" },
-  { href: "/matches", label: "Matches" },
   { href: "/services", label: "Marketplace" },
   { href: "/membership", label: "Membership" },
-  { href: "/ai-matches", label: "AI Match" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -143,7 +140,6 @@ export function Navbar() {
             </div>
           ) : (
             <div className="hidden items-center gap-2 sm:flex">
-              <Link href="/login" className="rounded-lg border border-neutral-200 px-4 py-1.5 text-sm font-medium text-neutral-700 transition hover:bg-neutral-50 dark:border-neutral-700 dark:text-neutral-200 dark:hover:bg-neutral-800">Login</Link>
               <Link href="/register" className="rounded-lg bg-rose-600 px-4 py-1.5 text-sm font-semibold text-white transition hover:bg-rose-500">Register Free</Link>
             </div>
           )}
@@ -164,7 +160,6 @@ export function Navbar() {
               <button onClick={toggleTheme} className="rounded-lg p-2 text-neutral-600 dark:text-neutral-300">{theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}</button>
             </div>
             {!user && <div className="mt-2 flex gap-2">
-              <Link href="/login" className="flex-1 rounded-lg border border-neutral-200 px-4 py-2 text-center text-sm font-medium text-neutral-700 dark:border-neutral-700">Login</Link>
               <Link href="/register" className="flex-1 rounded-lg bg-rose-600 px-4 py-2 text-center text-sm font-semibold text-white">Register Free</Link>
             </div>}
           </div>

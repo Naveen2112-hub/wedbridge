@@ -2,15 +2,14 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Heart, Facebook, Instagram, Youtube, Linkedin, Twitter, Mail, Phone, MapPin, Shield, Store, User, Send } from "lucide-react";
+import { Heart, Facebook, Instagram, Youtube, Linkedin, Twitter, Mail, Phone, MapPin } from "lucide-react";
 
 const columns = [
   { title: "Company", links: [{ label: "About Us", href: "/about" }, { label: "Contact", href: "/contact" }, { label: "Careers", href: "/careers" }] },
   { title: "Support", links: [{ label: "FAQ", href: "/faq" }, { label: "Privacy Policy", href: "/privacy" }, { label: "Terms of Service", href: "/terms" }, { label: "Refund Policy", href: "/refund" }] },
-  { title: "Quick Links", links: [{ label: "Membership", href: "/membership" }, { label: "Marketplace", href: "/services" }, { label: "Search", href: "/search" }, { label: "Dashboard", href: "/dashboard" }] },
+  { title: "Quick Links", links: [{ label: "Membership", href: "/membership" }, { label: "Marketplace", href: "/services" }, { label: "Dashboard", href: "/dashboard" }] },
 ];
 
-const loginLinks = [{ label: "Admin Login", href: "/admin/login", icon: Shield }, { label: "Vendor Login", href: "/vendor-login", icon: Store }, { label: "User Login", href: "/login", icon: User }];
 const socialLinks = [{ label: "Facebook", href: "https://facebook.com", icon: Facebook }, { label: "Instagram", href: "https://instagram.com", icon: Instagram }, { label: "YouTube", href: "https://youtube.com", icon: Youtube }, { label: "LinkedIn", href: "https://linkedin.com", icon: Linkedin }, { label: "Twitter", href: "https://twitter.com", icon: Twitter }];
 
 export function Footer() {
@@ -38,9 +37,7 @@ export function Footer() {
             </div>
           ))}
           <div>
-            <h3 className="text-sm font-semibold text-white">Login Portals</h3>
-            <ul className="mt-3 space-y-2">{loginLinks.map((link) => <li key={link.href}><Link href={link.href} className="flex items-center gap-2 text-sm text-neutral-400 transition hover:text-white"><link.icon className="h-4 w-4" />{link.label}</Link></li>)}</ul>
-            <h3 className="mt-6 text-sm font-semibold text-white">Download App</h3>
+            <h3 className="text-sm font-semibold text-white">Download App</h3>
             <div className="mt-3 flex flex-col gap-2">
               <button className="flex items-center gap-2 rounded-lg bg-neutral-800 px-3 py-2 text-xs font-medium text-white transition hover:bg-neutral-700"><span className="text-base">🍎</span> App Store</button>
               <button className="flex items-center gap-2 rounded-lg bg-neutral-800 px-3 py-2 text-xs font-medium text-white transition hover:bg-neutral-700"><span className="text-base">▶</span> Google Play</button>
