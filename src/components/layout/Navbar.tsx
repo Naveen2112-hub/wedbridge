@@ -19,7 +19,6 @@ import type { NotificationDocument } from "@/firebase/schema";
 const links = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Marketplace" },
-  { href: "/membership", label: "Membership" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -138,11 +137,7 @@ export function Navbar() {
                 </div>
               )}
             </div>
-          ) : (
-            <div className="hidden items-center gap-2 sm:flex">
-              <Link href="/register" className="rounded-lg bg-rose-600 px-4 py-1.5 text-sm font-semibold text-white transition hover:bg-rose-500">Register Free</Link>
-            </div>
-          )}
+          ) : null}
 
           <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu">
             {open ? <X className="h-6 w-6 text-neutral-700" /> : <Menu className="h-6 w-6 text-neutral-700" />}
@@ -159,9 +154,6 @@ export function Navbar() {
               <button onClick={() => setLang("ta")} className={cn("rounded-lg px-3 py-1.5 text-sm font-medium", lang === "ta" ? "bg-rose-600 text-white" : "text-neutral-500")}>த</button>
               <button onClick={toggleTheme} className="rounded-lg p-2 text-neutral-600 dark:text-neutral-300">{theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}</button>
             </div>
-            {!user && <div className="mt-2 flex gap-2">
-              <Link href="/register" className="flex-1 rounded-lg bg-rose-600 px-4 py-2 text-center text-sm font-semibold text-white">Register Free</Link>
-            </div>}
           </div>
         </div>
       )}
