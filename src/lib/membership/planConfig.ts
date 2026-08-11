@@ -16,7 +16,7 @@ export const PLANS: PlanInfo[] = [
   },
   {
     id: "premium",
-    name: "Premium",
+    name: "Plus",
     price: 3999,
     biodataLimit: 26,
     validityDays: 3,
@@ -30,7 +30,7 @@ export const PLANS: PlanInfo[] = [
   },
   {
     id: "elite",
-    name: "Elite",
+    name: "Advanced",
     price: 7999,
     biodataLimit: 56,
     validityDays: 3,

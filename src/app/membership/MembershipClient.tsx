@@ -3,8 +3,6 @@ import { useEffect, useState } from "react";
 import { Crown, Check, ShieldCheck, Star, Sparkles, Phone, MessageCircle } from "lucide-react";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
-import { ProtectedLayout } from "@/components/layout/ProtectedLayout";
-import { AuthGuard } from "@/components/auth/AuthGuard";
 import { getActiveSubscription, getEffectiveTier, daysUntilExpiry } from "@/lib/membership/membershipService";
 import type { SubscriptionDocument } from "@/firebase/schema";
 import { MEMBERSHIP_PLANS, planRank, type MembershipTier } from "@/firebase/schema";
@@ -21,8 +19,16 @@ export default function MembershipClient() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!user?.uid) return;
-    (async () => { setSub(await getActiveSubscription(user.uid)); setLoading(false); })();
+    if (!user?.uid) {
+      setSub(null);
+      setLoading(false);
+      return;
+    }
+
+    (async () => {
+      setSub(await getActiveSubscription(user.uid));
+      setLoading(false);
+    })();
   }, [user?.uid]);
 
   const currentTier = getEffectiveTier(sub);
@@ -31,11 +37,21 @@ export default function MembershipClient() {
   const planIcons: Record<string, React.ComponentType<{ className?: string }>> = { free: ShieldCheck, basic: ShieldCheck, premium: Crown, gold: Star, elite: Sparkles };
 
   if (loading) {
-    return <AuthGuard><ProtectedLayout><div className="space-y-6"><div className="skeleton h-20 w-full rounded-2xl" /><div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">{Array.from({ length: 4 }).map((_, i) => <div key={i} className="skeleton h-96 w-full rounded-2xl" />)}</div></div></ProtectedLayout></AuthGuard>;
+    return (
+      <div className="flex min-h-[60vh] items-center justify-center bg-grain">
+        <div className="space-y-6 w-full max-w-5xl px-4">
+          <div className="skeleton h-20 w-full rounded-2xl" />
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="skeleton h-96 w-full rounded-2xl" />
+            ))}
+          </div>
+        </div>
+      </div>
+    );
   }
 
   return (
-    <AuthGuard><ProtectedLayout>
       <div className="space-y-6">
         <div><h1 className="heading-lg flex items-center gap-2"><Crown className="h-7 w-7 text-secondary-600" />{t("membershipPage.title")}</h1><p className="text-lead mt-2">{t("membershipPage.subtitle")}</p></div>
 
@@ -99,6 +115,5 @@ export default function MembershipClient() {
           </div>
         </div>
       </div>
-    </ProtectedLayout></AuthGuard>
   );
 }

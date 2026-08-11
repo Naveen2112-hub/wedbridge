@@ -13,10 +13,6 @@ const columns = [
 const socialLinks = [{ label: "Facebook", href: "https://facebook.com", icon: Facebook }, { label: "Instagram", href: "https://instagram.com", icon: Instagram }, { label: "YouTube", href: "https://youtube.com", icon: Youtube }, { label: "LinkedIn", href: "https://linkedin.com", icon: Linkedin }, { label: "Twitter", href: "https://twitter.com", icon: Twitter }];
 
 export function Footer() {
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-  const handleSubscribe = (e: React.FormEvent) => { e.preventDefault(); if (email) { setSubscribed(true); setEmail(""); setTimeout(() => setSubscribed(false), 3000); } };
-
   return (
     <footer className="border-t border-neutral-200 bg-neutral-900 dark:border-neutral-800">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -50,10 +46,7 @@ export function Footer() {
               <span className="text-sm text-neutral-500">Follow us:</span>
               {socialLinks.map((social) => <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-neutral-800 p-2 text-neutral-400 transition hover:bg-rose-600 hover:text-white" aria-label={social.label}><social.icon className="h-4 w-4" /></a>)}
             </div>
-            <form onSubmit={handleSubscribe} className="flex w-full max-w-sm items-center gap-2">
-              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Subscribe to newsletter" className="flex-1 rounded-lg border border-neutral-700 bg-neutral-800 px-3 py-2 text-sm text-white placeholder-neutral-500 focus:border-rose-500 focus:outline-none" required />
-              <button type="submit" className="rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-rose-500">{subscribed ? "Subscribed!" : "Subscribe"}</button>
-            </form>
+            <p className="max-w-sm text-center text-sm text-neutral-400">For membership and partnership inquiries, contact us directly via phone or WhatsApp.</p>
           </div>
         </div>
         <div className="mt-6 border-t border-neutral-800 pt-6">

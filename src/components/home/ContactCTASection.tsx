@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { Phone, Mail, MessageCircle, ArrowRight } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
@@ -13,7 +12,9 @@ export function ContactCTASection() {
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Ready to Find Your Perfect Match?</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-rose-100">Join thousands of Tamil Nadu families who found their life partner through WedBridge. Our AI-powered matchmaking and verified profiles make your search simple and secure.</p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link href="/register" className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-rose-600 shadow-lg transition hover:bg-rose-50">Register Free <ArrowRight className="h-4 w-4" /></Link>
+            <button type="button" className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-rose-600 shadow-lg transition">
+              Register Free <ArrowRight className="h-4 w-4" />
+            </button>
             <a href="tel:+916383109341" className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"><Phone className="h-4 w-4" /> +91 63831 09341</a>
           </div>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 text-sm text-rose-100 sm:flex-row sm:gap-8">

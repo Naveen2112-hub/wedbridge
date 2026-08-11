@@ -7,9 +7,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
 
 const plans = [
-  { key: "free", accent: false },
-  { key: "premium", accent: true },
-  { key: "elite", accent: false },
+  { key: "basic", accent: false },
+  { key: "plus", accent: true },
+  { key: "advanced", accent: false },
 ] as const;
 
 export function MembershipSection() {

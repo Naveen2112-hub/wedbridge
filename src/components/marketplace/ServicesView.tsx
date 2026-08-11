@@ -23,6 +23,72 @@ export function ServicesView() {
     return matchQ && matchC;
   });
 
+  const DEMO_VENDORS: VendorDocument[] = [
+    {
+      id: "demo-dj",
+      ownerUid: "demo",
+      ownerName: "WedBridge Demo",
+      businessName: "Rhythm Wedding DJ",
+      category: "music_dj",
+      logoURL: "",
+      coverURL: "",
+      about: "Professional wedding DJ services for Tamil weddings with curated playlists and live mixing.",
+      services: ["Music curation", "Sound system", "Live MC"],
+      city: "Chennai",
+      district: "Chennai",
+      state: "Tamil Nadu",
+      address: "Chennai",
+      pincode: "600001",
+      location: { lat: 13.0827, lng: 80.2707 },
+      phone: "+91 98765 43210",
+      email: "dj@wedbridge.in",
+      whatsapp: "+919876543210",
+      startingPrice: 25000,
+      experienceYears: 8,
+      rating: 4.9,
+      reviewCount: 72,
+      featured: true,
+      status: "approved",
+      verificationStatus: "verified",
+      contactVisibility: "everyone",
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    },
+    {
+      id: "demo-caterer",
+      ownerUid: "demo",
+      ownerName: "WedBridge Demo",
+      businessName: "Divine Catering Co.",
+      category: "catering",
+      logoURL: "",
+      coverURL: "",
+      about: "Traditional South Indian wedding catering with vegetarian and non-vegetarian banquets.",
+      services: ["Banquets", "Live counters", "Desserts"],
+      city: "Coimbatore",
+      district: "Coimbatore",
+      state: "Tamil Nadu",
+      address: "Coimbatore",
+      pincode: "641001",
+      location: { lat: 11.0168, lng: 76.9558 },
+      phone: "+91 91234 56789",
+      email: "catering@wedbridge.in",
+      whatsapp: "+919123456789",
+      startingPrice: 35000,
+      experienceYears: 12,
+      rating: 4.8,
+      reviewCount: 98,
+      featured: false,
+      status: "approved",
+      verificationStatus: "verified",
+      contactVisibility: "everyone",
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    },
+  ];
+
+  const sampleVendors = filtered.length > 0 ? filtered : DEMO_VENDORS;
+  const showDemo = !loading && filtered.length === 0;
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-6"><h1 className="heading-md">Wedding Services</h1><p className="text-lead mt-1 text-sm">Find and book trusted wedding vendors</p></div>
@@ -32,12 +98,15 @@ export function ServicesView() {
       </div>
       {loading ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{Array.from({ length: 6 }).map((_, i) => <div key={i} className="skeleton h-64 w-full rounded-2xl" />)}</div>
-      ) : filtered.length === 0 ? (
-        <div className="rounded-2xl bg-white p-12 text-center text-gray-500">No vendors found.</div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((v) => <VendorCard key={v.id} vendor={v} />)}
-        </div>
+        <>
+          {showDemo && (
+            <div className="mb-6 rounded-2xl bg-amber-50 p-6 text-center text-sm text-neutral-700">No live vendor listings matched your query yet. Here are sample wedding service vendors to explore.</div>
+          )}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {sampleVendors.map((v) => <VendorCard key={v.id} vendor={v} />)}
+          </div>
+        </>
       )}
     </div>
   );

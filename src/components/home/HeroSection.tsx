@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { Sparkles, ArrowRight, Heart, Users, MapPin } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { Reveal } from "@/components/ui/Reveal";
@@ -25,13 +24,13 @@ export function HeroSection() {
               {t("home.hero.subtitle")}
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link
-                href="/register"
-                className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-rose-600/20 transition hover:bg-rose-500"
+              <button
+                type="button"
+                className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-rose-600/20 transition"
               >
                 {t("home.hero.cta")}
                 <ArrowRight className="h-4 w-4" />
-              </Link>
+              </button>
             </div>
           </div>
         </Reveal>

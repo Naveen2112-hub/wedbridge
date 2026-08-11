@@ -30,7 +30,7 @@ export const PLANS: Record<PlanId, Plan> = {
   },
   premium: {
     id: "premium",
-    name: "Premium",
+    name: "Plus",
     amount: 399900,
     priceLabel: "₹3,999",
     description: "View and download up to 26 matching biodata.",
@@ -46,7 +46,7 @@ export const PLANS: Record<PlanId, Plan> = {
   },
   elite: {
     id: "elite",
-    name: "Elite",
+    name: "Advanced",
     amount: 799900,
     priceLabel: "₹7,999",
     description: "View and download up to 56 matching biodata.",

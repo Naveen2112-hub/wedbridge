@@ -1,20 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { Phone, Mail, MapPin, MessageCircle, Send } from "lucide-react";
+import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
-import { useToast } from "@/components/ui/Toast";
 
 export function ContactClient() {
-  const { toast } = useToast();
-  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
-  const [sending, setSending] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSending(true);
-    setTimeout(() => { setSending(false); setForm({ name: "", email: "", subject: "", message: "" }); toast("Message sent! We will get back to you soon.", "success"); }, 1200);
-  };
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
@@ -34,16 +23,14 @@ export function ContactClient() {
           </div>
         </Reveal>
         <Reveal delay={100}>
-          <form onSubmit={handleSubmit} className="rounded-2xl border border-neutral-200 bg-white p-6">
-            <h2 className="text-xl font-bold text-neutral-900">Send a Message</h2>
-            <div className="mt-4 space-y-4">
-              <input type="text" placeholder="Your Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full rounded-xl border border-neutral-200 px-4 py-2.5 text-sm focus:border-rose-500 focus:outline-none" required />
-              <input type="email" placeholder="Your Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full rounded-xl border border-neutral-200 px-4 py-2.5 text-sm focus:border-rose-500 focus:outline-none" required />
-              <input type="text" placeholder="Subject" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} className="w-full rounded-xl border border-neutral-200 px-4 py-2.5 text-sm focus:border-rose-500 focus:outline-none" required />
-              <textarea placeholder="Your Message" rows={5} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full rounded-xl border border-neutral-200 px-4 py-2.5 text-sm focus:border-rose-500 focus:outline-none" required />
-              <button type="submit" disabled={sending} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-rose-500 disabled:opacity-60">{sending ? "Sending..." : "Send Message"} <Send className="h-4 w-4" /></button>
+          <div className="rounded-2xl border border-neutral-200 bg-white p-6">
+            <h2 className="text-xl font-bold text-neutral-900">Contact Our Membership Team</h2>
+            <p className="mt-4 text-sm text-neutral-600">Membership plan activation is handled manually. Please call or WhatsApp us and our team will set up your subscription.</p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              <a href="tel:+916383109341" className="flex items-center justify-center gap-2 rounded-2xl border border-neutral-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700 transition hover:bg-rose-100"><Phone className="h-5 w-5" /> Call +91 63831 09341</a>
+              <a href="https://wa.me/916383109341" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-2xl border border-neutral-200 bg-green-50 px-4 py-3 text-sm font-semibold text-green-700 transition hover:bg-green-100"><MessageCircle className="h-5 w-5" /> WhatsApp Us</a>
             </div>
-          </form>
+          </div>
         </Reveal>
       </div>
     </div>
