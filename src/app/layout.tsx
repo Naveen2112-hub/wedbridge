@@ -110,13 +110,15 @@ const websiteSchema = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head>
+      <body className="font-sans antialiased">
+        {/* JSON-LD structured data. In the App Router this belongs in the body,
+            not a custom <head>: rendering a manual <head> alongside the Metadata
+            API makes the server head and client-reconciled head diverge, which
+            triggers hydration mismatches. Next hoists metadata regardless. */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationSchema, websiteSchema]) }}
         />
-      </head>
-      <body className="font-sans antialiased">
         <Providers>{children}</Providers>
       </body>
     </html>
