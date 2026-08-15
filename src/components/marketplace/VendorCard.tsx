@@ -7,6 +7,10 @@ import { getCategoryName } from "@/firebase/schema";
 import { StarRating } from "@/components/marketplace/StarRating";
 import { cn } from "@/lib/utils";
 
+const CONTACT_PHONE = "6383109341";
+const CONTACT_PHONE_TEL = "+916383109341";
+const CONTACT_WHATSAPP = "https://wa.me/916383109341";
+
 export function VendorCard({ vendor }: { vendor: VendorDocument }) {
   return (
     <div className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-primary-100 transition hover:shadow-md">
@@ -75,13 +79,13 @@ export function VendorCard({ vendor }: { vendor: VendorDocument }) {
             <span className="text-xs font-normal text-gray-500"> onwards</span>
           </p>
         </div>
-        <div className="mt-3 flex flex-wrap gap-3 text-xs text-gray-600">
-          {vendor.phone && <span className="flex items-center gap-1"><Phone className="h-3.5 w-3.5 text-primary-600" />{vendor.phone}</span>}
-          {vendor.whatsapp && <span className="flex items-center gap-1"><MessageCircle className="h-3.5 w-3.5 text-green-600" />{vendor.whatsapp}</span>}
-        </div>
         <div className="mt-4 flex gap-2">
-          <Link href={`/vendor/${vendor.id}`} className="btn-outline flex-1 text-xs">View Profile</Link>
-          <Link href={`/vendor/${vendor.id}?book=1`} className={cn("btn-primary flex-1 text-xs")}>Book Now</Link>
+          <a href={`tel:${CONTACT_PHONE_TEL}`} className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-primary-600 px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-primary-700">
+            <Phone className="h-3.5 w-3.5" />Contact Us — {CONTACT_PHONE}
+          </a>
+          <a href={CONTACT_WHATSAPP} target="_blank" rel="noopener noreferrer" className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-green-600 px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-green-700">
+            <MessageCircle className="h-3.5 w-3.5" />WhatsApp
+          </a>
         </div>
       </div>
     </div>

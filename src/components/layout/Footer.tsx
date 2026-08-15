@@ -7,7 +7,7 @@ import { Heart, Facebook, Instagram, Youtube, Linkedin, Twitter, Mail, Phone, Ma
 const columns = [
   { title: "Company", links: [{ label: "About Us", href: "/about" }, { label: "Contact", href: "/contact" }, { label: "Careers", href: "/careers" }] },
   { title: "Support", links: [{ label: "FAQ", href: "/faq" }, { label: "Privacy Policy", href: "/privacy" }, { label: "Terms of Service", href: "/terms" }, { label: "Refund Policy", href: "/refund" }] },
-  { title: "Quick Links", links: [{ label: "Membership", href: "/membership" }, { label: "Marketplace", href: "/services" }, { label: "Dashboard", href: "/dashboard" }] },
+  { title: "Quick Links", links: [{ label: "Membership", href: "/membership" }, { label: "Marketplace", href: "/services" }] },
 ];
 
 const socialLinks = [{ label: "Facebook", href: "https://facebook.com", icon: Facebook }, { label: "Instagram", href: "https://instagram.com", icon: Instagram }, { label: "YouTube", href: "https://youtube.com", icon: Youtube }, { label: "LinkedIn", href: "https://linkedin.com", icon: Linkedin }, { label: "Twitter", href: "https://twitter.com", icon: Twitter }];
@@ -16,7 +16,7 @@ export function Footer() {
   return (
     <footer className="border-t border-neutral-200 bg-neutral-900 dark:border-neutral-800">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-2"><Heart className="h-6 w-6 text-rose-500" fill="currentColor" /><span className="text-lg font-bold text-white">WedBridge</span></Link>
             <p className="mt-3 max-w-xs text-sm text-neutral-400">Tamil Nadu&apos;s premier matrimony platform. Find your perfect match with AI-powered matchmaking and premium wedding services.</p>
@@ -32,13 +32,6 @@ export function Footer() {
               <ul className="mt-3 space-y-2">{col.links.map((link) => <li key={link.href}><Link href={link.href} className="text-sm text-neutral-400 transition hover:text-white">{link.label}</Link></li>)}</ul>
             </div>
           ))}
-          <div>
-            <h3 className="text-sm font-semibold text-white">Download App</h3>
-            <div className="mt-3 flex flex-col gap-2">
-              <button className="flex items-center gap-2 rounded-lg bg-neutral-800 px-3 py-2 text-xs font-medium text-white transition hover:bg-neutral-700"><span className="text-base">🍎</span> App Store</button>
-              <button className="flex items-center gap-2 rounded-lg bg-neutral-800 px-3 py-2 text-xs font-medium text-white transition hover:bg-neutral-700"><span className="text-base">▶</span> Google Play</button>
-            </div>
-          </div>
         </div>
         <div className="mt-8 border-t border-neutral-800 pt-6">
           <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">

@@ -19,6 +19,7 @@ import type { NotificationDocument } from "@/firebase/schema";
 const links = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Marketplace" },
+  { href: "/membership", label: "Membership" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];

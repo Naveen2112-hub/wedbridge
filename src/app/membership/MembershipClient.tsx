@@ -41,8 +41,8 @@ export default function MembershipClient() {
       <div className="flex min-h-[60vh] items-center justify-center bg-grain">
         <div className="space-y-6 w-full max-w-5xl px-4">
           <div className="skeleton h-20 w-full rounded-2xl" />
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {Array.from({ length: 4 }).map((_, i) => (
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {Array.from({ length: 3 }).map((_, i) => (
               <div key={i} className="skeleton h-96 w-full rounded-2xl" />
             ))}
           </div>
@@ -65,7 +65,7 @@ export default function MembershipClient() {
           <p className="text-sm text-amber-800">{t("membershipPage.manualPaymentNote")}</p>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {MEMBERSHIP_PLANS.map((plan) => {
             const Icon = planIcons[plan.id] ?? Crown;
             const isCurrent = currentTier === plan.id;
